@@ -1,113 +1,202 @@
-# Complaint System (Deployment Ready)
+# 🚀 Complaint Management System
 
-## MongoDB Atlas Setup (Recommended)
+A full-stack **Complaint Management System** built using modern web technologies.
+It allows users to register complaints, track their status, and enables admins to manage and resolve them efficiently.
 
-1. Create a free cluster in MongoDB Atlas.
-2. In Atlas Network Access, allow your IP (or `0.0.0.0/0` for temporary testing).
-3. Create a database user in Atlas Database Access.
-4. Copy your connection string from Atlas (`Connect -> Drivers`).
-5. In backend, create `.env` from `.env.example` and set:
-	 - `MONGODB_URI=<your-atlas-uri>`
-	 - `JWT_SECRET=<strong-random-secret>`
-	 - `ADMIN_EMAIL=<optional-fixed-admin-email>`
-	 - `ADMIN_PASSWORD=<optional-fixed-admin-password>`
-	 - `CORS_ORIGIN=<frontend-origin-or-comma-separated-origins>`
-6. Start backend:
+---
+
+## 📌 Features
+
+* 🔐 User Authentication (JWT आधारित secure login/register)
+* 📝 Create & Manage Complaints
+* 📊 Admin Dashboard
+* 🔄 Complaint Status Tracking (Pending / In Progress / Resolved)
+* 🔍 Filter & Search Complaints
+* 🌐 RESTful API Integration
+* ⚡ Responsive UI
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React
+* Axios
+* CSS / Tailwind (optional)
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB Atlas
+
+### Authentication
+
+* JWT (JSON Web Tokens)
+
+---
+
+## 📁 Project Structure
+
+```
+Complaint-System/
+│
+├── frontend/          # React Frontend
+│
+├── backend/           # Node.js Backend
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   └── server.js
+│
+└── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 🔹 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/complaint-system.git
+cd complaint-system
+```
+
+---
+
+### 🔹 2. Backend Setup
 
 ```bash
 cd backend
 npm install
+```
+
+Create a `.env` file inside `backend/`:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=StrongPassword123
+CORS_ORIGIN=http://localhost:3000
+NODE_ENV=development
+```
+
+Run backend:
+
+```bash
 npm run dev
 ```
 
-Backend now supports both env names:
-- `MONGODB_URI` (preferred)
-- `MONGO_URI` (legacy fallback)
+---
 
-## Deploy Later (Quick Notes)
+### 🔹 3. Frontend Setup
 
-- Keep secrets only in environment variables on hosting platform.
-- Do not commit `.env` files.
-- Set these vars in production:
-	- `MONGODB_URI`
-	- `JWT_SECRET`
-	- `PORT` (optional; host may provide it)
+```bash
+cd frontend
+npm install
+npm start
+```
 
-## Frontend API URL
+Create `.env` inside `frontend/`:
 
-For deployed frontend, set:
-
-- `REACT_APP_API_URL=https://<your-backend-domain>`
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
 
 ---
 
-# Getting Started with Create React App
+## 🌐 API Endpoints (Sample)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+| Method | Endpoint            | Description             |
+| ------ | ------------------- | ----------------------- |
+| POST   | /api/auth/register  | Register user           |
+| POST   | /api/auth/login     | Login user              |
+| GET    | /api/complaints     | Get all complaints      |
+| POST   | /api/complaints     | Create complaint        |
+| PUT    | /api/complaints/:id | Update complaint status |
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Deployment
 
-### `npm start`
+### Frontend
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* Deploy on Vercel or Netlify
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Backend
 
-### `npm test`
+* Deploy on Render or Railway
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Environment Variables (Production)
 
-### `npm run build`
+```
+MONGODB_URI=your_production_db
+JWT_SECRET=your_secret
+CORS_ORIGIN=https://your-frontend-domain
+NODE_ENV=production
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🔐 Security Best Practices
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* 🔑 Store secrets in environment variables
+* 🔒 Hash passwords using bcrypt
+* 🚫 Never commit `.env` files
+* 🛡️ Use CORS and Helmet middleware
+* ⏱️ Add rate limiting for APIs
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📸 Screenshots (Optional)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+*Add screenshots of your UI here*
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📚 Future Improvements
 
-## Learn More
+* 📱 Mobile App Integration
+* 🔔 Email Notifications
+* 📊 Analytics Dashboard
+* 📎 File Upload Support
+* 🤖 AI-based Complaint Classification
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🤝 Contributing
 
-### Code Splitting
+Contributions are welcome!
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. Fork the repo
+2. Create a new branch
+3. Commit your changes
+4. Push and create a PR
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📄 License
 
-### Making a Progressive Web App
+This project is licensed under the MIT License.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 👨‍💻 Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+**Vaibhav Pratap Singh Rajawat**
+B.Tech Data Science
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## ⭐ Support
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you like this project, give it a ⭐ on GitHub!
